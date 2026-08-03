@@ -1,0 +1,49 @@
+# ============================================================
+# DocMind (智心文档) - 依赖清单
+# ============================================================
+# 依据 PRD-1.md §6 技术选型 与 IMPLEMENTATION_GUIDE.md 各阶段任务
+# 安装方式:  pip install -r requirements.txt
+# ============================================================
+
+# --------- LLM / Agent 编排 ---------
+# LangChain 核心库 (>= 0.3 系列使用 langchain-core 分包结构)
+langchain>=0.3.0
+langchain-core>=0.3.0
+# DeepSeek 兼容 OpenAI 协议, 直接复用 langchain-openai 即可
+langchain-openai>=0.2.0
+# LangGraph: 状态图 (StateGraph) 与工具节点 (ToolNode) 编排
+langgraph>=0.2.0
+
+# --------- 文档加载 / 切分 ---------
+langchain-community>=0.3.0
+langchain-text-splitters>=0.3.0
+# PyPDF: PDF 解析 (langchain_community 的 PyPDFLoader 依赖)
+pypdf>=5.0.0
+
+# --------- Embedding / 向量库 / 检索 ---------
+# HuggingFace 官方 Embedding 集成 (新包, 替代 langchain_community 中的旧路径)
+langchain-huggingface>=0.1.0
+# 本地 Sentence-BERT Embedding + Cross-Encoder Reranker
+sentence-transformers>=3.0.0
+# 本地向量库 (CPU 版本即可满足 MVP)
+faiss-cpu>=1.8.0
+# BM25 关键词召回
+rank-bm25>=0.2.2
+# jieba: 中文分词, 为 BM25 提供"词"级粒度输入 (第二阶段新增)
+jieba>=0.42.1
+
+# --------- 交互前端 ---------
+# Chainlit: 专为 LLM Agent 设计的 Web UI, 原生支持展示中间步骤
+chainlit>=2.0.0
+
+# --------- 工具 / 配置 ---------
+# .env 文件加载
+python-dotenv>=1.0.0
+# Token 计数 (RecursiveCharacterTextSplitter / Prompt 长度控制)
+tiktoken>=0.7.0
+# 数值计算
+numpy>=1.26.0
+# Pydantic v2: LangChain 与 LangGraph 已全面迁移到 v2
+pydantic>=2.0.0
+# tenacity: LLM 调用指数退避重试 (Phase 3 P1 补强, 可选但强烈推荐)
+tenacity>=8.2.0
